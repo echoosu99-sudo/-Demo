@@ -831,6 +831,166 @@
     text-align: center;
     padding: 32px;
   }
+
+  /* ===== 2026 Workspace hierarchy refresh ===== */
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --border: #dfe5ee;
+    --border-soft: #edf1f6;
+    --text-primary: #172033;
+    --text-secondary: #5d687a;
+    --text-muted: #8d98aa;
+    --accent: #3157d5;
+    --accent-hover: #2648bb;
+    --accent-light: #edf2ff;
+    --shadow-sm: 0 2px 8px rgba(27, 39, 67, 0.06);
+    --shadow-md: 0 12px 32px rgba(27, 39, 67, 0.10);
+    --radius: 12px;
+    --radius-sm: 7px;
+  }
+
+  body { background: var(--bg); }
+  #top-nav {
+    height: 64px;
+    justify-content: flex-start;
+    padding: 0 24px;
+    border-bottom-color: var(--border);
+    box-shadow: 0 1px 0 rgba(22, 32, 51, 0.03);
+  }
+  .brand-lockup { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    display: grid; place-items: center;
+    color: #fff; background: linear-gradient(145deg, #4168e8, #2748b8);
+    box-shadow: 0 6px 16px rgba(49, 87, 213, 0.22);
+  }
+  #top-nav h1 { font-size: 16px; letter-spacing: 0; line-height: 1.3; }
+  .brand-subtitle { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+  #browser-check { right: 24px; }
+
+  #main-layout { gap: 12px; padding: 12px; }
+  .col {
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  #col-left { width: 27%; border-right: 1px solid var(--border); }
+  #col-mid { width: 45%; border-right: 1px solid var(--border); }
+  #col-right { width: 28%; }
+  .workspace-heading { margin-bottom: 18px; }
+  .workspace-eyebrow {
+    font-size: 10px; font-weight: 700; letter-spacing: .12em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 3px;
+  }
+  .workspace-title { font-size: 17px; font-weight: 700; line-height: 1.4; }
+  .workspace-desc { color: var(--text-muted); font-size: 12px; margin-top: 3px; }
+  .panel-section {
+    padding: 14px;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    background: #fbfcfe;
+  }
+  .panel-section + .panel-section { margin-top: 12px; }
+  .section-label {
+    font-size: 12px; color: var(--text-primary); letter-spacing: 0;
+    text-transform: none; padding-bottom: 0; border-bottom: 0; margin-bottom: 10px;
+  }
+  .section-label::before {
+    content: ''; display: inline-block; width: 3px; height: 12px;
+    margin-right: 7px; border-radius: 2px; background: var(--accent);
+    vertical-align: -1px;
+  }
+  .scale-subsection { margin-top: 0; }
+  .folder-btn {
+    min-height: 42px; margin-bottom: 10px; justify-content: center;
+    border-color: #bfc9da; background: #fff; font-weight: 600;
+  }
+  .resource-list, #scale-list-wrap { max-height: 230px; overflow-y: auto; }
+  .resource-item { min-height: 38px; border: 1px solid transparent; }
+  .resource-item:hover { background: #fff; border-color: var(--border); }
+  .resource-item.selected { border-color: #cad6ff; }
+  .divider { margin: 18px 0; }
+
+  #col-mid { display: flex; flex-direction: column; }
+  .mid-placeholder {
+    height: auto; flex: 1; min-height: 420px;
+    border: 1px dashed #cbd4e2; border-radius: var(--radius);
+    background: linear-gradient(180deg, #fbfcff, #f7f9fd);
+  }
+  .mid-placeholder .big-icon {
+    width: 58px; height: 58px; display: grid; place-items: center;
+    border-radius: 18px; background: var(--accent-light); font-size: 28px;
+  }
+  .experiment-editor { gap: 14px; }
+  .editor-basics {
+    padding: 16px; border: 1px solid var(--border-soft);
+    border-radius: var(--radius); background: #fbfcfe;
+  }
+  .bare-input { font-size: 18px; padding: 2px 0 8px; }
+  .bare-textarea { padding-top: 7px; }
+  .randomize-check {
+    padding: 10px 12px; border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm); background: #fbfcfe;
+  }
+  .block-section {
+    padding: 16px; border: 1px solid var(--border);
+    border-radius: var(--radius); background: #f9fbfe;
+  }
+  .block-section-label { color: var(--text-primary); font-size: 12px; }
+  .block-card { padding: 11px 12px; box-shadow: 0 1px 2px rgba(27,39,67,.03); }
+  .block-card:hover { border-color: #bdc9dc; box-shadow: var(--shadow-sm); }
+  .editor-actions {
+    position: sticky; bottom: -18px; z-index: 4;
+    margin: 0 -18px -18px; padding: 14px 18px !important;
+    background: rgba(255,255,255,.96); border-top: 1px solid var(--border) !important;
+    backdrop-filter: blur(8px);
+  }
+
+  .create-btn-wrap {
+    padding: 14px; margin-bottom: 18px;
+    border-radius: var(--radius); background: var(--accent-light);
+    border: 1px solid #d9e2ff;
+  }
+  .experiment-list-item { padding: 13px; }
+  .experiment-list-item:hover { transform: translateY(-1px); }
+  .data-section {
+    margin-top: 0; padding-top: 0;
+  }
+  .data-section-heading { margin-bottom: 10px; }
+  #data-filter-bar { background: #f7f9fc !important; border-color: var(--border) !important; }
+  .search-input { min-height: 32px; background: #fff; }
+  .data-table-wrap { border: 1px solid var(--border-soft); border-radius: var(--radius-sm); }
+  .data-table th { background: #f7f9fc; border-bottom-width: 1px; }
+  .data-table td { padding-top: 9px; padding-bottom: 9px; }
+
+  .modal-overlay { background: rgba(16, 24, 40, 0.52); backdrop-filter: blur(3px); }
+  .modal-box { border-radius: 14px; border: 1px solid rgba(255,255,255,.6); }
+  .modal-header { padding: 18px 22px; }
+  .modal-body { padding: 22px; }
+  .modal-footer { padding: 14px 22px; background: #fbfcfe; }
+  .form-control, .api-key-row input { min-height: 38px; background: #fff; }
+
+  .exec-header { padding: 18px 32px; background: rgba(255,255,255,.96); }
+  .exec-body { background: #f7f9fc; }
+  .instruction-box, .question-block {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  }
+  .question-block { padding: 20px; }
+  .likert-btn { min-height: 44px; border-radius: 8px; }
+  .exec-footer { background: #fff; }
+
+  @media (max-width: 1180px) {
+    #main-layout { gap: 8px; padding: 8px; }
+    .col { padding: 14px; }
+    #col-left { width: 29%; }
+    #col-mid { width: 42%; }
+    #col-right { width: 29%; }
+    .editor-actions { bottom: -14px; margin: 0 -14px -14px; }
+  }
 </style>
 </head>
 <body>
@@ -847,7 +1007,13 @@
 
 <!-- ========== Top Nav ========== -->
 <div id="top-nav">
-  <h1>用户体验与人因测量平台</h1>
+  <div class="brand-lockup">
+    <div class="brand-mark">UX</div>
+    <div>
+      <h1>用户体验与人因测量平台</h1>
+      <div class="brand-subtitle">实验设计 · 测量执行 · 数据管理</div>
+    </div>
+  </div>
   <span id="browser-check"></span>
 </div>
 
@@ -856,8 +1022,14 @@
 
   <!-- ===== LEFT: Resource Management ===== -->
   <div class="col" id="col-left">
+    <div class="workspace-heading">
+      <div class="workspace-eyebrow">01 · Resources</div>
+      <div class="workspace-title">资源准备</div>
+      <div class="workspace-desc">导入并选择实验所需的素材与量表</div>
+    </div>
 
     <!-- Media Section -->
+    <div class="panel-section">
     <div class="section-label">素材管理</div>
     <button class="folder-btn" id="btn-select-media-folder" onclick="selectMediaFolder()">
       📁 选择素材文件夹
@@ -872,10 +1044,10 @@
     <ul class="resource-list" id="media-list">
       <li class="empty-tip">请先选择素材文件夹</li>
     </ul>
-
-    <div class="divider"></div>
+    </div>
 
     <!-- Scale Section -->
+    <div class="panel-section">
     <div class="section-label scale-subsection">量表管理</div>
     <button class="folder-btn" id="btn-select-scale-folder" onclick="selectScaleFolder()">
       📄 选择量表文件夹
@@ -891,10 +1063,16 @@
       <div id="scale-config-list"></div>
       <button class="btn btn-ghost btn-sm" style="margin-top:6px;" onclick="setAllScoring()">统一设置计分方式</button>
     </div>
+    </div>
   </div>
 
   <!-- ===== MIDDLE: Experiment Editor ===== -->
   <div class="col" id="col-mid">
+    <div class="workspace-heading">
+      <div class="workspace-eyebrow">02 · Builder</div>
+      <div class="workspace-title">实验编排</div>
+      <div class="workspace-desc">组合素材与量表，确定被试体验流程</div>
+    </div>
     <div id="mid-placeholder" class="mid-placeholder">
       <div class="big-icon">🧪</div>
       <p style="font-size:14px;font-weight:500;">实验工作台</p>
@@ -902,7 +1080,7 @@
     </div>
 
     <div id="experiment-editor" class="experiment-editor" style="display:none;">
-      <div>
+      <div class="editor-basics">
         <input class="bare-input" id="exp-name" placeholder="实验名称（必填）" maxlength="60">
         <textarea class="bare-textarea" id="exp-desc" placeholder="实验描述（选填，补充实验目的…）" rows="2"></textarea>
       </div>
@@ -930,7 +1108,7 @@
         </ul>
       </div>
 
-      <div style="padding-top:8px;border-top:1px solid var(--border-soft);display:flex;justify-content:flex-end;gap:8px;">
+      <div class="editor-actions" style="padding-top:8px;border-top:1px solid var(--border-soft);display:flex;justify-content:flex-end;gap:8px;">
         <button class="btn btn-ghost" onclick="cancelEditor()">取消</button>
         <button class="btn btn-primary" onclick="openPreviewModal()">预览实验并编辑 →</button>
       </div>
@@ -939,6 +1117,11 @@
 
   <!-- ===== RIGHT: Archive & Data ===== -->
   <div class="col" id="col-right">
+    <div class="workspace-heading">
+      <div class="workspace-eyebrow">03 · Manage</div>
+      <div class="workspace-title">实验与数据</div>
+      <div class="workspace-desc">调用实验模板并管理已采集的记录</div>
+    </div>
 
     <!-- Create Button -->
 <div class="create-btn-wrap">
@@ -960,6 +1143,7 @@
 
     <!-- Data Management -->
     <div class="data-section">
+      <div class="section-label data-section-heading">测试数据</div>
       <!-- 筛选状态栏：始终可见，明确显示当前筛选的实验 -->
       <div id="data-filter-bar" style="
         display:flex;align-items:center;justify-content:space-between;
@@ -1040,7 +1224,7 @@
       <h3 id="preview-modal-title">预览实验并编辑</h3>
       <div style="display:flex;gap:8px;align-items:center;">
         <div class="api-key-row" style="margin-top:0;">
-          <input type="password" id="api-key-input" placeholder="输入 Claude API Key 以启用AI清洗" style="width:220px;">
+          <span style="font-size:11px;color:var(--text-muted);">AI 服务由后端安全连接</span>
           <button class="btn btn-ghost btn-sm" onclick="aiCleanQuestions()">🤖 AI智能提取</button>
         </div>
         <button class="modal-close" onclick="closeModal('preview-modal')">✕</button>
@@ -1795,7 +1979,7 @@ function renderPreviewModal() {
           📋 ${escHtml(step.name)}${repeatHint}
           <span style="font-size:11px;font-weight:400;color:var(--text-muted);">${scoring}李克特</span>
           <button class="btn btn-ghost btn-sm" style="margin-left:auto;font-size:11px;padding:3px 8px;"
-                  onclick="translateScaleAll('${escHtml(step.name)}')">🌐 整表翻译</button>
+                  onclick="translateScaleAll('${escHtml(step.name)}')">🌐 AI翻译</button>
         </div>`;
 
       questions.forEach((q, qi) => {
@@ -1830,8 +2014,8 @@ function renderPreviewModal() {
                    onfocus="this.style.borderColor='var(--accent)';this.style.background='var(--surface)'"
                    onblur="this.style.borderColor='transparent';this.style.background='transparent';updateQuestionText(this)"
                    oninput="updateQuestionText(this)">
-            <button class="icon-btn" title="单题AI翻译" style="font-size:12px;flex-shrink:0;"
-                    onclick="translateSingleQuestion('${escHtml(step.name)}',${qi})">🌐</button>
+            <button class="btn btn-ghost btn-sm" title="翻译当前题目" style="font-size:11px;flex-shrink:0;padding:3px 8px;"
+                    onclick="translateSingleQuestion('${escHtml(step.name)}',${qi})">AI翻译</button>
           </div>
         </div>`;
       });
@@ -1867,79 +2051,69 @@ function removeQuestion(sName, qi) {
   toast('已移除该题项（仅对当前实验生效）', 'success');
 }
 
-// 调用 Anthropic API 做翻译的公共函数
-async function callTranslateAPI(apiKey, texts) {
-  const prompt = `请将下面这些中文心理学/用户体验量表题目逐条翻译为英文，保持学术量表惯用表达，语气与原文一致。以JSON数组格式返回，顺序与输入一致，只返回JSON数组本身，不要其他文字。\n\n${JSON.stringify(texts)}`;
-  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+// 通过同源后端翻译，API Key 仅由服务端环境变量读取
+async function callTranslateAPI(texts) {
+  const resp = await fetch('/api/translate', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 2000,
-      messages: [{ role: 'user', content: prompt }] })
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ texts })
   });
   const data = await resp.json();
-  const text = (data.content || []).map(b => b.text || '').join('');
-  return JSON.parse(text.replace(/```json|```/g, '').trim());
+  if (!resp.ok) throw new Error(data.error || `翻译服务请求失败（${resp.status}）`);
+  if (!Array.isArray(data.translations)) throw new Error('翻译服务返回格式错误');
+  return data.translations;
 }
 
 // 单题翻译
 async function translateSingleQuestion(sName, qi) {
-  const apiKey = document.getElementById('api-key-input').value.trim();
-  if (!apiKey) { toast('请先在右上角输入 Claude API Key', 'warn'); return; }
   const q = state.currentExp.scaleQuestions[sName][qi];
   if (!q || !q.text) return;
   toast('翻译中…');
   try {
-    const result = await callTranslateAPI(apiKey, [q.text]);
+    const result = await callTranslateAPI([q.text]);
     q.textEn = result[0] || q.textEn;
     renderPreviewModal();
     toast('翻译完成', 'success');
   } catch (e) {
-    toast('翻译失败：' + (e.message || '请检查API Key和网络'), 'error');
+    toast('翻译失败：' + (e.message || '请检查后端AI服务配置'), 'error');
   }
 }
 
 // 整表批量翻译
 async function translateScaleAll(sName) {
-  const apiKey = document.getElementById('api-key-input').value.trim();
-  if (!apiKey) { toast('请先在右上角输入 Claude API Key', 'warn'); return; }
   const questions = state.currentExp.scaleQuestions[sName] || [];
   const targets = questions.map((q, qi) => ({ q, qi })).filter(({q}) => !q.removed && q.text);
   if (!targets.length) { toast('该量表暂无可翻译的题目', 'warn'); return; }
   toast(`正在翻译「${sName}」全部 ${targets.length} 题…`);
   try {
-    const result = await callTranslateAPI(apiKey, targets.map(t => t.q.text));
+    const result = await callTranslateAPI(targets.map(t => t.q.text));
     targets.forEach((t, i) => { t.q.textEn = result[i] || t.q.textEn; });
     renderPreviewModal();
     toast('整表翻译完成 ✓', 'success');
   } catch (e) {
-    toast('翻译失败：' + (e.message || '请检查API Key和网络'), 'error');
+    toast('翻译失败：' + (e.message || '请检查后端AI服务配置'), 'error');
   }
 }
 
 // AI Clean
 async function aiCleanQuestions() {
-  const apiKey = document.getElementById('api-key-input').value.trim();
-  if (!apiKey) { toast('请先输入 Claude API Key', 'warn'); return; }
-
   const uniqueScaleNames = [...new Set(state.currentExp.flowSteps.filter(s=>s.type==='scale').map(s=>s.name))];
-  const allTexts = uniqueScaleNames.map(sName => {
+  const scales = uniqueScaleNames.map(sName => {
     const sf = state.scaleFiles.find(s => s.name === sName);
-    return sf ? `【${sName}】\n${sf.rawText}` : '';
-  }).join('\n\n---\n\n');
-
-  const prompt = `以下是多个心理学/用户体验量表的原始文本。请从中精准提取每个量表的题目题干（去除标题、说明、指导语、注释），以JSON格式返回，格式为：{"量表名1":["题目1","题目2",...],"量表名2":[...]}。只返回JSON，不要其他文字。\n\n${allTexts}`;
+    return { name: sName, rawText: sf ? sf.rawText : '' };
+  }).filter(scale => scale.rawText);
+  if (!scales.length) { toast('没有可供 AI 提取的量表原文', 'warn'); return; }
 
   toast('AI 分析中，请稍候…');
   try {
-    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    const resp = await fetch('/api/extract', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 2000,
-        messages: [{ role: 'user', content: prompt }] })
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ scales })
     });
     const data = await resp.json();
-    const text = (data.content || []).map(b => b.text || '').join('');
-    const json = JSON.parse(text.replace(/```json|```/g, '').trim());
+    if (!resp.ok) throw new Error(data.error || `AI 提取服务请求失败（${resp.status}）`);
+    const json = data.questions;
     uniqueScaleNames.forEach(sName => {
       if (json[sName]) {
         // 保留已有的英文翻译（按文本内容匹配），避免清洗后丢失已翻译内容
@@ -1953,7 +2127,7 @@ async function aiCleanQuestions() {
     renderPreviewModal();
     toast('AI 清洗完成！', 'success');
   } catch (e) {
-    toast('AI 清洗失败：' + (e.message || '请检查API Key和网络'), 'error');
+    toast('AI 清洗失败：' + (e.message || '请检查后端AI服务配置'), 'error');
   }
 }
 
@@ -2599,7 +2773,7 @@ function batchDeleteData() {
 // CSV EXPORT — 问卷星风格：每题一列，列头=题目文字，值=分数
 // ============================================================
 function exportCSV() {
-  // 1. 根据当前筛选状态决定导出范围
+  // 1. 先应用实验筛选；若用户勾选了记录，则只导出筛选范围内的勾选记录
   let exportData = [...state.testData];
   let exportExpName = '全部';
 
@@ -2610,7 +2784,19 @@ function exportCSV() {
       exportExpName = exp.name;
     }
   }
-  if (!exportData.length) { toast('当前筛选范围内暂无数据，无法导出', 'warn'); return; }
+
+  const exportSelectedOnly = state.dataSelected.size > 0;
+  if (exportSelectedOnly) {
+    exportData = exportData.filter(r => state.dataSelected.has(r.testId));
+  }
+
+  if (!exportData.length) {
+    const message = exportSelectedOnly
+      ? '当前筛选范围内没有已勾选的数据，无法导出'
+      : '当前筛选范围内暂无数据，无法导出';
+    toast(message, 'warn');
+    return;
+  }
 
   // 2. 构建列定义 — 以 instanceId + visIdx 为唯一key
   const colDefs = [];
@@ -2679,7 +2865,7 @@ function exportCSV() {
   a.download = `用户体验测试数据-${exportExpName}-${formatDateCompact(new Date())}.csv`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  toast(`已导出 ${exportData.length} 条记录，${colDefs.length} 道题`, 'success');
+  toast(`${exportSelectedOnly ? '已导出勾选的' : '已导出'} ${exportData.length} 条记录，${colDefs.length} 道题`, 'success');
 }
 
 // ============================================================
